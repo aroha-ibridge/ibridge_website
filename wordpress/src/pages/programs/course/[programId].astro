@@ -1,54 +1,60 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SiteShell from '../../../components/layout/SiteShell';
+import fallbackPrograms from '../../../content/programs/fallbackPrograms.json';
 
 export async function getStaticPaths() {
+  let list = [];
   try {
     const res = await fetch('https://learner.ibridge360.com/api/programs/getPrograms', {
       headers: { Accept: 'application/json' },
     });
     const json = await res.json().catch(() => null);
-    const list = Array.isArray(json?.data) ? json.data : Array.isArray(json) ? json : [];
-    const paths = list
-      .map((program) => {
-        const id = program?._id || program?.id || program?.programId;
-        if (!id) return null;
-        const name = String(
-          program?.name || program?.title || program?.programName || program?.courseName || '',
-        ).trim();
-        const displayName = name || `Course ${id}`;
-        const raw =
-          program?.shortDescription ||
-          program?.description ||
-          program?.seoDescription ||
-          program?.summary ||
-          '';
-        const cleaned = String(raw)
-          .replace(/<[^>]+>/g, ' ')
-          .replace(/\s+/g, ' ')
-          .trim();
-        const courseDescription =
-          cleaned.slice(0, 160) ||
-          `Explore ${displayName} on iBridge360 — syllabus, requirements, and enrollment for this self-paced course.`;
-        return {
-          params: { programId: String(id) },
-          props: {
-            courseName: name,
-            courseDescription,
-          },
-        };
-      })
-      .filter(Boolean);
-    if (!paths.length) {
-      return [
-        {
-          params: { programId: 'preview' },
-          props: { courseName: '', courseDescription: '' },
-        },
-      ];
-    }
-    return paths;
+    list = Array.isArray(json?.data) ? json.data : Array.isArray(json) ? json : [];
   } catch {
+    // network or sandbox offline fallback below
+  }
+
+  if (!list.length && fallbackPrograms) {
+    list = Array.isArray(fallbackPrograms?.data)
+      ? fallbackPrograms.data
+      : Array.isArray(fallbackPrograms)
+      ? fallbackPrograms
+      : [];
+  }
+
+  const paths = list
+    .map((program) => {
+      const id = program?._id || program?.id || program?.programId;
+      if (!id) return null;
+      const name = String(
+        program?.name || program?.title || program?.programName || program?.courseName || '',
+      ).trim();
+      const displayName = name || `Course ${id}`;
+      const raw =
+        program?.shortDescription ||
+        program?.description ||
+        program?.seoDescription ||
+        program?.summary ||
+        '';
+      const cleaned = String(raw)
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const courseDescription =
+        cleaned.slice(0, 160) ||
+        `Explore ${displayName} on iBridge360 — syllabus, requirements, and enrollment for this self-paced course.`;
+      return {
+        params: { programId: String(id) },
+        props: {
+          courseName: name,
+          courseDescription,
+        },
+      };
+    })
+    .filter(Boolean);
+
+  if (!paths.length) {
     return [
       {
         params: { programId: 'preview' },
@@ -56,6 +62,7 @@ export async function getStaticPaths() {
       },
     ];
   }
+  return paths;
 }
 
 const { programId } = Astro.params;

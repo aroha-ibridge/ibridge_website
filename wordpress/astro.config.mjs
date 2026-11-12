@@ -186,6 +186,10 @@ export default defineConfig({
   base: SITE_BASE || '/',
   output: 'static',
   trailingSlash: 'never',
+  server: {
+    host: true,
+    port: 4321,
+  },
   integrations: [
     react(),
     sitemap({
