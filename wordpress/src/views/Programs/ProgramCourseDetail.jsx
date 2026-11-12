@@ -26,13 +26,22 @@ import { isHtmlCssProgram } from '../../content/programs/htmlCssCourseContent';
 import { isJavaFullStackProgram } from '../../content/programs/javaFullStackCourseContent';
 import { openEnquirePopupWithCourse } from '../../utils/programContext';
 import { learnerApiUrl } from '../../constants/apiOrigins';
+import { getLmsPaymentUrl } from '../../constants/platformLinks';
 
-function EnrollNowButton({ courseName, coursePrice, className, children = 'Enroll Now' }) {
+function EnrollNowButton({ programId, courseName, coursePrice, className, children = 'Enroll Now' }) {
+  const handleEnroll = () => {
+    if (programId) {
+      window.location.href = getLmsPaymentUrl(programId);
+      return;
+    }
+    openEnquirePopupWithCourse(courseName, coursePrice);
+  };
+
   return (
     <button
       type="button"
       className={className}
-      onClick={() => openEnquirePopupWithCourse(courseName, coursePrice)}
+      onClick={handleEnroll}
     >
       {children}
     </button>
@@ -289,6 +298,7 @@ function ProgramCourseDetail({ programId: programIdProp } = {}) {
               </p>
 
               <EnrollNowButton
+                programId={programId || program?._id}
                 courseName={enrollCourseName}
                 coursePrice={enrollCoursePrice}
                 className="pcd__btn pcd__btn--cta"
@@ -479,6 +489,7 @@ function ProgramCourseDetail({ programId: programIdProp } = {}) {
               <h3>{displayName}</h3>
             </div>
             <EnrollNowButton
+              programId={programId || program?._id}
               courseName={enrollCourseName}
               coursePrice={enrollCoursePrice}
               className="pcd__btn pcd__btn--primary"
