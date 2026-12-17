@@ -1,5 +1,4 @@
 import useHomeCarousels from '../../hooks/useHomeCarousels';
-import useAnimatedHeadline from '../../hooks/useAnimatedHeadline';
 import useElementorCounters from '../../hooks/useElementorCounters';
 import useEaelTabs from '../../hooks/useEaelTabs';
 import useElementorToggle from '../../hooks/useElementorToggle';
@@ -16,7 +15,6 @@ import StatsCtaSection from '../../components/sections/home/StatsCtaSection';
 
 function Home() {
   useHomeCarousels();
-  useAnimatedHeadline();
   useElementorCounters();
   useEaelTabs();
   useElementorToggle();

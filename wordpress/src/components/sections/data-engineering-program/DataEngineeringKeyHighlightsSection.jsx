@@ -62,7 +62,7 @@ function KeyHighlightsShowcase({ visible }) {
 
       <div className="kh-showcase__frame">
         <img
-          src="/wp-content/uploads/2024/05/update-key.gif"
+          src="/wp-content/uploads/2024/05/update-key.webp"
           alt="Program advantages at a glance — 8 key highlights"
           loading="lazy"
           decoding="async"

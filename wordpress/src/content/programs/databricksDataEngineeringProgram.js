@@ -53,7 +53,7 @@ const databricksDataEngineeringProgram = {
     description:
       'Receive an iBridge360 course completion certificate that validates your practical learning across Databricks, Apache Spark, PySpark, SQL, Delta Lake, Lakehouse Architecture, ETL pipelines, Unity Catalog, and cloud-based data engineering.',
     descriptionSecondary: '',
-    image: '/wp-content/uploads/2026/07/data-engineering-certificate.png',
+    image: '/wp-content/uploads/2026/07/data-engineering-certificate.webp',
     imageAlt: 'Sample Databricks Data Engineering Certificate of Completion from iBridge360',
   },
 

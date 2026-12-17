@@ -47,7 +47,7 @@ const dataScienceProgram = {
     description:
       'Earn an official Certificate of Completion for a comprehensive Data Science Program covering analytics, machine learning, visualization, and applied projects.',
     descriptionSecondary: SHARED_CERTIFICATE.descriptionSecondary,
-    image: '/wp-content/uploads/2026/07/data-science-certificate.png',
+    image: '/wp-content/uploads/2026/07/data-science-certificate.webp',
     imageAlt: 'Data Science Program Certificate of Completion from iBridge360',
   },
 
@@ -58,31 +58,31 @@ const dataScienceProgram = {
       {
         title: 'Customer Churn Prediction',
         description: 'Predict attrition risk and recommend retention actions.',
-        image: '/wp-content/uploads/2024/04/leave.gif',
+        image: '/wp-content/uploads/2024/04/leave.webp',
         tags: ['Python', 'ML', 'Pandas'],
       },
       {
         title: 'Sales Forecasting',
         description: 'Forecast demand and visualize trends for planning teams.',
-        image: '/wp-content/uploads/2024/04/book.gif',
+        image: '/wp-content/uploads/2024/04/book.webp',
         tags: ['Statistics', 'Forecasting', 'Viz'],
       },
       {
         title: 'Sentiment Analyzer',
         description: 'Classify text feedback and surface insight themes.',
-        image: '/wp-content/uploads/2024/04/contact.gif',
+        image: '/wp-content/uploads/2024/04/contact.webp',
         tags: ['NLP', 'Python', 'ML'],
       },
       {
         title: 'Healthcare Insights',
         description: 'Explore clinical KPIs and build decision-ready dashboards.',
-        image: '/wp-content/uploads/2024/04/hospital.gif',
+        image: '/wp-content/uploads/2024/04/hospital.webp',
         tags: ['EDA', 'Visualization', 'SQL'],
       },
       {
         title: 'Recommendation Engine',
         description: 'Build a simple recommender for products or content.',
-        image: '/wp-content/uploads/2024/04/inventory.gif',
+        image: '/wp-content/uploads/2024/04/inventory.webp',
         tags: ['ML', 'Python', 'Capstone'],
       },
     ],

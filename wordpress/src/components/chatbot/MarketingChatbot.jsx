@@ -247,11 +247,10 @@ const stamp = (at) =>
   new Date(at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function initialThread(bot) {
-  const at = Date.now();
+function initialThread(bot, at) {
   return [
-    { id: uid('g1'), role: 'bot', text: bot.hello, at },
-    { id: uid('g2'), role: 'bot', text: TOPIC_WELCOME[bot.id] || bot.ask, at },
+    { id: 'greeting-1', role: 'bot', text: bot.hello, at },
+    { id: 'greeting-2', role: 'bot', text: TOPIC_WELCOME[bot.id] || bot.ask, at },
   ];
 }
 
@@ -439,7 +438,7 @@ function MarketingChatbot({
     setAsked(false);
     setInput('');
     setTyping(false);
-    setMessages(initialThread(bot));
+    setMessages(initialThread(bot, Date.now()));
   }, [bot]);
 
   const submit = useCallback(() => {
@@ -468,7 +467,7 @@ function MarketingChatbot({
           ...m,
           grouped: i > 0 && messages[i - 1].role === m.role && !m.kind,
           // one timestamp per burst of messages, on the last of the burst
-          showTime: !next || next.role !== m.role || Boolean(next.kind),
+          showTime: m.at != null && (!next || next.role !== m.role || Boolean(next.kind)),
         };
       }),
     [messages],

@@ -6,7 +6,7 @@ import { Button, Container, Section, cn } from '../../ui';
 
 /** Shared sample certificate for all program pages (for now). */
 export const SHARED_CERTIFICATE_IMAGE =
-  '/wp-content/uploads/2026/07/data-engineering-certificate.png';
+  '/wp-content/uploads/2026/07/data-engineering-certificate.webp';
 
 function DataEngineeringCertificateSection({
   title = 'Data Engineering',

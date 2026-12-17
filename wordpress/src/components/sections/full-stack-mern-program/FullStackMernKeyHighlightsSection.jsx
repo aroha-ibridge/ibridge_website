@@ -19,7 +19,7 @@ function FullStackMernKeyHighlightsSection() {
       			<div className="elementor-widget-wrap elementor-element-populated">
       						<div className="elementor-element elementor-element-13f71da8 elementor-widget elementor-widget-image" data-id="13f71da8" data-element_type="widget" data-widget_type="image.default">
       				<div className="elementor-widget-container">
-      													<img loading="lazy" decoding="async" width="940" height="788" src="/wp-content/uploads/2024/05/update-key.gif" className="attachment-full size-full wp-image-17601" alt="" />													</div>
+													<img loading="lazy" decoding="async" width="940" height="788" src="/wp-content/uploads/2024/05/update-key.webp" className="attachment-full size-full wp-image-17601" alt="" />													</div>
       				</div>
       					</div>
       		</div>

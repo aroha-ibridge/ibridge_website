@@ -53,7 +53,7 @@ const aboutUsData = {
         name: 'Rajesh Kumar VS',
         role: 'CEO',
         roleFull: 'Chief Executive Officer',
-        image: '/wp-content/uploads/2026/07/mentors/rajesh-kumar.png',
+        image: '/wp-content/uploads/2026/07/mentors/rajesh-kumar.webp',
         imageAlt: 'Rajesh Kumar VS, CEO of iBridge360',
         imageVariant: 'portrait',
         photoPosition: 'center 22%',

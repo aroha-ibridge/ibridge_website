@@ -50,7 +50,7 @@ const dataEngineeringProgram = {
     description:
       'Receive an iBridge360 course completion certificate that validates your learning and practical skills in Foundational Data Engineering, including data processing, SQL, Python, ETL, data warehousing, cloud technologies, and related industry skills.',
     descriptionSecondary: '',
-    image: '/wp-content/uploads/2026/07/data-engineering-certificate.png',
+    image: '/wp-content/uploads/2026/07/data-engineering-certificate.webp',
     imageAlt: 'Sample Foundational Data Engineering Program Certificate of Completion from iBridge360',
   },
 

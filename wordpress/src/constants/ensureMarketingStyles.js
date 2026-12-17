@@ -7,7 +7,6 @@ export const CRITICAL_ELEMENTOR_STYLESHEETS = [
   '/wp-content/themes/hello-elementor/assets/css/theme08cb.css',
   '/wp-content/themes/hello-elementor/assets/css/header-footer08cb.css',
   '/wp-content/plugins/elementor/assets/css/frontend.min81e1.css',
-  '/wp-content/uploads/elementor/css/global.css',
   '/wp-content/plugins/elementor-pro/assets/css/frontend.min225e.css',
   '/wp-content/plugins/elementskit-lite/widgets/init/assets/css/widget-styles3621.css',
   '/wp-content/plugins/elementskit-lite/widgets/init/assets/css/responsive3621.css',

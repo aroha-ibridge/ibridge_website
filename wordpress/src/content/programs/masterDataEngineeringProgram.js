@@ -112,7 +112,7 @@ const masterDataEngineeringProgram = {
     description:
       'Receive an official iBridge360 Certificate of Completion for the 6-Month Master Data Engineering Program validating your expertise in modern data pipelines, cloud technologies, databases, Spark, Databricks, Snowflake, and AI.',
     descriptionSecondary: '',
-    image: '/wp-content/uploads/2026/07/data-engineering-certificate.png',
+    image: '/wp-content/uploads/2026/07/data-engineering-certificate.webp',
     imageAlt: 'Master Data Engineering Certificate of Completion from iBridge360',
   },
 

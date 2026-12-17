@@ -1,5 +1,5 @@
 ---
-import { ELEMENTOR_STYLESHEETS } from '../constants/elementorStylesheets.js';
+import { getElementorStylesheets } from '../constants/elementorStylesheets.js';
 import { SITE_ORIGIN } from '../content/seo/pageSeoData.js';
 import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl } from '../components/seo/seoJsonLd.js';
 import { withBase } from '../utils/siteBase.js';
@@ -13,7 +13,7 @@ import '../styles/pink-to-brand.css';
 import '../styles/site-footer.css';
 import '../styles/marketing-theme.css';
 import '../styles/marketing-boot.css';
-import '../styles/mobile.css';
+import mobileStylesheet from '../styles/mobile.css?url';
 
 const GTM_ID = 'GTM-WJKMN9XB';
 const GA4_ID = 'G-HJP0TPXM2L';
@@ -40,11 +40,12 @@ const imageUrl = absoluteUrl(origin, image);
 const robots = noIndex ? 'noindex, follow' : 'index, follow, max-image-preview:large';
 const faviconHref = withBase('/wp-content/uploads/2024/04/cropped-icon-32x32.png');
 const faviconLargeHref = withBase('/wp-content/uploads/2024/04/cropped-icon-192x192.png');
-const stylesheetHrefs = ELEMENTOR_STYLESHEETS.map((href) => withBase(href));
+const pageMarkup = await Astro.slots.render('default');
+const stylesheetHrefs = getElementorStylesheets(pageMarkup).map((href) => withBase(href));
 ---
 
 <!doctype html>
-<html lang="en-US">
+<html lang="en-US" class="marketing-site marketing-styles-ready">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -117,8 +118,9 @@ const stylesheetHrefs = ELEMENTOR_STYLESHEETS.map((href) => withBase(href));
     {stylesheetHrefs.map((href) => (
       <link rel="stylesheet" href={href} data-marketing-stylesheet="true" />
     ))}
+    <link rel="stylesheet" href={mobileStylesheet} />
   </head>
-  <body class="marketing-styles-ready">
+  <body class="marketing-site marketing-styles-ready">
     <noscript>
       <iframe
         src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
@@ -126,6 +128,6 @@ const stylesheetHrefs = ELEMENTOR_STYLESHEETS.map((href) => withBase(href));
         width="0"
         style="display:none;visibility:hidden"></iframe>
     </noscript>
-    <slot />
+    <Fragment set:html={pageMarkup} />
   </body>
 </html>

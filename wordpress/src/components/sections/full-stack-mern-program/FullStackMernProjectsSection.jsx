@@ -16,7 +16,7 @@ function FullStackMernProjectsSection() {
       			<div className="elementor-widget-wrap elementor-element-populated">
       						<div className="elementor-element elementor-element-e9f4c6f elementor-position-top elementor-widget elementor-widget-image-box" data-id="e9f4c6f" data-element_type="widget" data-widget_type="image-box.default">
       				<div className="elementor-widget-container">
-      			<div className="elementor-image-box-wrapper"><figure className="elementor-image-box-img"><img loading="lazy" decoding="async" width="1080" height="1080" src="/wp-content/uploads/2024/04/book.gif" className="attachment-full size-full wp-image-16878" alt="" /></figure><div className="elementor-image-box-content"><h3 className="elementor-image-box-title">E-Commerce Application</h3></div></div>		</div>
+			<div className="elementor-image-box-wrapper"><figure className="elementor-image-box-img"><img loading="lazy" decoding="async" width="1080" height="1080" src="/wp-content/uploads/2024/04/book.webp" className="attachment-full size-full wp-image-16878" alt="" /></figure><div className="elementor-image-box-content"><h3 className="elementor-image-box-title">E-Commerce Application</h3></div></div>		</div>
       				</div>
       					</div>
       		</div>
@@ -24,7 +24,7 @@ function FullStackMernProjectsSection() {
       			<div className="elementor-widget-wrap elementor-element-populated">
       						<div className="elementor-element elementor-element-8dbe005 elementor-position-top elementor-widget elementor-widget-image-box" data-id="8dbe005" data-element_type="widget" data-widget_type="image-box.default">
       				<div className="elementor-widget-container">
-      			<div className="elementor-image-box-wrapper"><figure className="elementor-image-box-img"><img loading="lazy" decoding="async" width="1080" height="1080" src="/wp-content/uploads/2024/04/leave.gif" className="attachment-full size-full wp-image-16875" alt="" /></figure><div className="elementor-image-box-content"><h3 className="elementor-image-box-title">Real-Time Chat Application</h3></div></div>		</div>
+			<div className="elementor-image-box-wrapper"><figure className="elementor-image-box-img"><img loading="lazy" decoding="async" width="1080" height="1080" src="/wp-content/uploads/2024/04/leave.webp" className="attachment-full size-full wp-image-16875" alt="" /></figure><div className="elementor-image-box-content"><h3 className="elementor-image-box-title">Real-Time Chat Application</h3></div></div>		</div>
       				</div>
       					</div>
       		</div>
@@ -32,7 +32,7 @@ function FullStackMernProjectsSection() {
       			<div className="elementor-widget-wrap elementor-element-populated">
       						<div className="elementor-element elementor-element-0f3fac6 elementor-position-top elementor-widget elementor-widget-image-box" data-id="0f3fac6" data-element_type="widget" data-widget_type="image-box.default">
       				<div className="elementor-widget-container">
-      			<div className="elementor-image-box-wrapper"><figure className="elementor-image-box-img"><img loading="lazy" decoding="async" width="1080" height="1080" src="/wp-content/uploads/2024/04/contact.gif" className="attachment-full size-full wp-image-16874" alt="" /></figure><div className="elementor-image-box-content"><h3 className="elementor-image-box-title">Full Stack CRUD Application</h3></div></div>		</div>
+			<div className="elementor-image-box-wrapper"><figure className="elementor-image-box-img"><img loading="lazy" decoding="async" width="1080" height="1080" src="/wp-content/uploads/2024/04/contact.webp" className="attachment-full size-full wp-image-16874" alt="" /></figure><div className="elementor-image-box-content"><h3 className="elementor-image-box-title">Full Stack CRUD Application</h3></div></div>		</div>
       				</div>
       					</div>
       		</div>
@@ -40,7 +40,7 @@ function FullStackMernProjectsSection() {
       			<div className="elementor-widget-wrap elementor-element-populated">
       						<div className="elementor-element elementor-element-5f59030 elementor-position-top elementor-widget elementor-widget-image-box" data-id="5f59030" data-element_type="widget" data-widget_type="image-box.default">
       				<div className="elementor-widget-container">
-      			<div className="elementor-image-box-wrapper"><figure className="elementor-image-box-img"><img loading="lazy" decoding="async" width="1080" height="1080" src="/wp-content/uploads/2024/04/hospital.gif" className="attachment-full size-full wp-image-16877" alt="" /></figure><div className="elementor-image-box-content"><h3 className="elementor-image-box-title">Hospital Management System</h3></div></div>		</div>
+			<div className="elementor-image-box-wrapper"><figure className="elementor-image-box-img"><img loading="lazy" decoding="async" width="1080" height="1080" src="/wp-content/uploads/2024/04/hospital.webp" className="attachment-full size-full wp-image-16877" alt="" /></figure><div className="elementor-image-box-content"><h3 className="elementor-image-box-title">Hospital Management System</h3></div></div>		</div>
       				</div>
       					</div>
       		</div>
@@ -48,7 +48,7 @@ function FullStackMernProjectsSection() {
       			<div className="elementor-widget-wrap elementor-element-populated">
       						<div className="elementor-element elementor-element-ab1fc31 elementor-position-top elementor-widget elementor-widget-image-box" data-id="ab1fc31" data-element_type="widget" data-widget_type="image-box.default">
       				<div className="elementor-widget-container">
-      			<div className="elementor-image-box-wrapper"><figure className="elementor-image-box-img"><img loading="lazy" decoding="async" width="1080" height="1080" src="/wp-content/uploads/2024/04/inventory.gif" className="attachment-full size-full wp-image-16876" alt="" /></figure><div className="elementor-image-box-content"><h3 className="elementor-image-box-title">Authentication-Based Dashboard</h3></div></div>		</div>
+			<div className="elementor-image-box-wrapper"><figure className="elementor-image-box-img"><img loading="lazy" decoding="async" width="1080" height="1080" src="/wp-content/uploads/2024/04/inventory.webp" className="attachment-full size-full wp-image-16876" alt="" /></figure><div className="elementor-image-box-content"><h3 className="elementor-image-box-title">Authentication-Based Dashboard</h3></div></div>		</div>
       				</div>
       					</div>
       		</div>

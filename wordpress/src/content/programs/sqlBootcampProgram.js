@@ -53,7 +53,7 @@ const sqlBootcampProgram = {
     description:
       'Receive an iBridge360 course completion certificate validating your practical learning across SQL, relational databases, database design, joins, subqueries, CTEs, window functions, data analysis, query optimization and real-world SQL projects.',
     descriptionSecondary: '',
-    image: '/wp-content/uploads/2026/07/data-engineering-certificate.png',
+    image: '/wp-content/uploads/2026/07/data-engineering-certificate.webp',
     imageAlt: 'Sample SQL Bootcamp Certificate of Completion from iBridge360',
   },
 

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import '../../styles/site-footer.css';
@@ -47,7 +48,8 @@ const SOCIAL_LINKS = [
 ];
 
 function Footer() {
-  const year = new Date().getFullYear();
+  const [year, setYear] = useState(null);
+  useEffect(() => setYear(new Date().getFullYear()), []);
 
   return (
     <footer className="site-footer footer-full-width dynamic-footer" role="contentinfo">
@@ -60,6 +62,8 @@ function Footer() {
                 alt="iBridge360"
                 width="160"
                 height="46"
+                loading="lazy"
+                decoding="async"
               />
             </Link>
             <p className="site-footer__tagline">
@@ -94,6 +98,8 @@ function Footer() {
                   alt="Get it on Google Play"
                   width="135"
                   height="40"
+                  loading="lazy"
+                  decoding="async"
                 />
               </a>
               <a
@@ -107,6 +113,8 @@ function Footer() {
                   alt="Download on the App Store"
                   width="135"
                   height="40"
+                  loading="lazy"
+                  decoding="async"
                 />
               </a>
             </div>
@@ -167,7 +175,7 @@ function Footer() {
       <div className="site-footer__bottom">
         <div className="site-footer__bottom-inner">
           <p className="site-footer__copy">
-            Copyright © {year} All rights reserved by iBridge360.
+            Copyright © {year && `${year} `}All rights reserved by iBridge360.
           </p>
           <div className="site-footer__legal">
             <Link to="/terms-conditions">Terms & Conditions</Link>

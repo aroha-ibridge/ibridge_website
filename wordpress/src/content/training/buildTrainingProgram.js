@@ -2,11 +2,11 @@ import { SHARED_HIGHLIGHTS } from '../programs/sharedDefaults';
 import { resolveToolLogo } from './trainingToolkits';
 
 const DEFAULT_PROJECT_IMAGES = [
-  '/wp-content/uploads/2024/04/leave.gif',
-  '/wp-content/uploads/2024/04/book.gif',
-  '/wp-content/uploads/2024/04/contact.gif',
-  '/wp-content/uploads/2024/04/hospital.gif',
-  '/wp-content/uploads/2024/04/inventory.gif',
+  '/wp-content/uploads/2024/04/leave.webp',
+  '/wp-content/uploads/2024/04/book.webp',
+  '/wp-content/uploads/2024/04/contact.webp',
+  '/wp-content/uploads/2024/04/hospital.webp',
+  '/wp-content/uploads/2024/04/inventory.webp',
 ];
 
 /**

@@ -52,7 +52,7 @@ const fullStackMernProgram = {
     description:
       'Receive an iBridge360 course completion certificate that validates your learning and practical skills in MERN Full Stack Development.',
     descriptionSecondary: '',
-    image: '/wp-content/uploads/2026/07/data-engineering-certificate.png',
+    image: '/wp-content/uploads/2026/07/data-engineering-certificate.webp',
     imageAlt: 'Sample MERN Full Stack Development Certificate of Completion from iBridge360',
   },
 

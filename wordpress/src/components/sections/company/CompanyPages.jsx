@@ -462,7 +462,7 @@ function ContactUsPage({ data }) {
                   rel="noopener noreferrer"
                   className="company-app-panel__badge"
                 >
-                  <img src={app.playStoreBadge} alt="Get it on Google Play" width="135" height="40" />
+                  <img src={app.playStoreBadge} alt="Get it on Google Play" width="135" height="40" loading="lazy" decoding="async" />
                 </a>
                 <a
                   href={app.appStoreHref}
@@ -470,7 +470,7 @@ function ContactUsPage({ data }) {
                   rel="noopener noreferrer"
                   className="company-app-panel__badge"
                 >
-                  <img src={app.appStoreBadge} alt="Download on the App Store" width="135" height="40" />
+                  <img src={app.appStoreBadge} alt="Download on the App Store" width="135" height="40" loading="lazy" decoding="async" />
                 </a>
               </div>
             </article>

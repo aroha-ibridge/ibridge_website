@@ -10,7 +10,7 @@ const onlineAssessmentPlatformData = {
     titleAccent: 'Hiring, Training & Certification',
     subtitle:
       'Create, deliver, and evaluate secure online assessments with AI-powered proctoring, automated evaluation, comprehensive reports, and real-time analytics. Designed for enterprises, educational institutions, and training providers.',
-    image: '/wp-content/uploads/2026/07/online-assessment-platform-hero.jpg',
+    image: '/wp-content/uploads/2026/07/online-assessment-platform-hero.webp',
     imageAlt: 'Professional taking a secure online assessment on a laptop',
     imageClassName:
       'w-full max-w-2xl aspect-[1400/917] rounded-2xl border border-brand/10 shadow-card object-cover',
@@ -303,7 +303,7 @@ const onlineAssessmentPlatformData = {
   processSection: null,
   process: [],
   benefits: {
-    image: '/wp-content/uploads/2026/07/online-assessment-platform-hero.jpg',
+    image: '/wp-content/uploads/2026/07/online-assessment-platform-hero.webp',
     imageAlt: 'Professional taking a secure online assessment on a laptop',
     eyebrow: 'Outcomes',
     title: 'Assessment',

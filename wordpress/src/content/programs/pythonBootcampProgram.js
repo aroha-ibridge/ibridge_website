@@ -53,7 +53,7 @@ const pythonBootcampProgram = {
     description:
       'Receive an iBridge360 course completion certificate validating your practical learning across Python programming, data structures, functions, OOP, file handling, APIs, SQL integration, automation, data analytics and real-world Python projects.',
     descriptionSecondary: '',
-    image: '/wp-content/uploads/2026/07/data-engineering-certificate.png',
+    image: '/wp-content/uploads/2026/07/data-engineering-certificate.webp',
     imageAlt: 'Sample Python Bootcamp Certificate of Completion from iBridge360',
   },
 

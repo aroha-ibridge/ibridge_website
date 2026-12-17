@@ -18,7 +18,7 @@ export function getLmsPaymentUrl(programId) {
 /** Find Your Job / Explore — learner platform (external). */
 export const PLATFORM_EXPLORE_PATH = 'https://learner.ibridge360.com/explore';
 
-export const PLATFORM_CUSTOMIZE_PROGRAMS_PATH = '/customizePrograms';
+export const PLATFORM_CUSTOMIZE_PROGRAMS_PATH = 'https://lms.ibridge360.com/customizePrograms';
 
 export function isExternalPlatformUrl(url = '') {
   return /^https?:\/\//i.test(url);

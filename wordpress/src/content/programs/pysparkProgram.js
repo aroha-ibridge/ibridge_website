@@ -52,7 +52,7 @@ const pysparkProgram = {
     description:
       'Receive an iBridge360 course completion certificate that validates your learning and practical skills in PySpark, Apache Spark, Spark SQL, DataFrames, ETL, Big Data processing, and data engineering.',
     descriptionSecondary: '',
-    image: '/wp-content/uploads/2026/07/data-engineering-certificate.png',
+    image: '/wp-content/uploads/2026/07/data-engineering-certificate.webp',
     imageAlt: 'Sample PySpark Course Certificate of Completion from iBridge360',
   },
 

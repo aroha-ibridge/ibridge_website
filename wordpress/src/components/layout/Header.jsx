@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
 import { PLATFORM_LOGIN_PATH } from "../../constants/platformLinks";
 import ProductsMegaMenu from "./ProductsMegaMenu";
@@ -301,10 +302,7 @@ function Header() {
                               onClick={() => closeMenu("programs")}
                             >
                               Programs
-                              <i
-                                aria-hidden="true"
-                                className="icon icon-arrow-point-to-down elementskit-submenu-indicator"
-                              ></i>
+                              <ChevronDown aria-hidden="true" size={12} className="elementskit-submenu-indicator" />
                             </Link>
                             <div className="elementskit-megamenu-panel programs-megamenu-panel programs-courses-megamenu-panel">
                               <ProgramsMegaMenu
@@ -345,10 +343,7 @@ function Header() {
                               onClick={(e) => e.preventDefault()}
                             >
                               Products
-                              <i
-                                aria-hidden="true"
-                                className="icon icon-arrow-point-to-down elementskit-submenu-indicator"
-                              ></i>
+                              <ChevronDown aria-hidden="true" size={12} className="elementskit-submenu-indicator" />
                             </a>
                             <div className="elementskit-megamenu-panel programs-megamenu-panel products-megamenu-panel">
                               <ProductsMegaMenu
@@ -377,10 +372,7 @@ function Header() {
                               onClick={(e) => e.preventDefault()}
                             >
                               iBridge For
-                              <i
-                                aria-hidden="true"
-                                className="icon icon-arrow-point-to-down elementskit-submenu-indicator"
-                              ></i>
+                              <ChevronDown aria-hidden="true" size={12} className="elementskit-submenu-indicator" />
                             </a>
                             <div className="elementskit-megamenu-panel programs-megamenu-panel">
                               <div className="programs-megamenu">

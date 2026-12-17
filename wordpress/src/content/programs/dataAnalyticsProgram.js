@@ -52,7 +52,7 @@ const dataAnalyticsProgram = {
     description:
       'Receive an iBridge360 course completion certificate that validates your learning and practical skills in Data Analytics, SQL, Python, Excel, Power BI, data visualization, and business analytics.',
     descriptionSecondary: '',
-    image: '/wp-content/uploads/2026/07/data-engineering-certificate.png',
+    image: '/wp-content/uploads/2026/07/data-engineering-certificate.webp',
     imageAlt: 'Sample Data Analytics Certificate of Completion from iBridge360',
   },
 

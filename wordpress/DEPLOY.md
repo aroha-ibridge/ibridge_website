@@ -139,3 +139,9 @@ Env (Production + Preview):
   GROQ_API_KEY=                  # server-only, required for chatbot
   GROQ_MODEL=qwen/qwen3.8-27b  # optional; must be a model your Groq account can access
 ```
+
+## Nginx static caching
+
+For the Nginx deployment at the domain root, use `deploy/nginx-static-cache.conf` in the server block that serves Astro's `dist/` directory. If the server already defines either location, merge the directives into the existing block and keep the site's existing routing. The homepage cache lasts five minutes and content-hashed `/_astro/` assets last one year. The API locations keep their existing cache behavior.
+
+Run `nginx -t` before reloading Nginx. After deploying, check the `Cache-Control` header on the homepage and a hashed JavaScript URL, then measure time to first byte from the same location across several requests.

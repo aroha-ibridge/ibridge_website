@@ -53,7 +53,7 @@ const advancedExcelProgram = {
     description:
       'Receive an iBridge360 course completion certificate validating your practical learning across Advanced Excel, formulas, lookup functions, Pivot Tables, Power Query, data analysis, dashboards, Power Pivot, data modeling and Excel automation.',
     descriptionSecondary: '',
-    image: '/wp-content/uploads/2026/07/data-engineering-certificate.png',
+    image: '/wp-content/uploads/2026/07/data-engineering-certificate.webp',
     imageAlt: 'Sample Advanced Excel Data Analytics Certificate of Completion from iBridge360',
   },
 
