@@ -90,8 +90,18 @@ export async function handleMarketingEnquiry(body = {}) {
     };
   }
 
-  // If upstream failed or timed out, but lead email was dispatched or captured,
-  // return success so the user is never blocked from their brochure or enquiry confirmation.
+  if (!emailResult.ok) {
+    return {
+      status: 502,
+      json: {
+        ok: false,
+        success: false,
+        message: 'Unable to submit your enquiry. Please try again or email support@ibridge360.com.',
+      },
+    };
+  }
+
+  // The team can still follow up by email if the LMS write failed.
   return {
     status: 200,
     json: {
@@ -99,7 +109,7 @@ export async function handleMarketingEnquiry(body = {}) {
       success: true,
       emailSent: emailResult.ok,
       data: enquiryData,
-      message: upstreamData?.message || 'Enquiry recorded successfully',
+      message: 'Enquiry sent successfully',
     },
   };
 }

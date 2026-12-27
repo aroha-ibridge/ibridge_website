@@ -50,18 +50,18 @@ export async function saveMarketingEnquiry(fields) {
   }
 
   try {
-    let result = null;
+    let result;
     try {
       result = await postJson(primaryUrl);
     } catch (primaryErr) {
-      if (primaryUrl !== fallbackUrl) {
-        result = await postJson(fallbackUrl);
-      } else {
-        throw primaryErr;
-      }
+      if (primaryUrl === fallbackUrl) throw primaryErr;
     }
 
-    if (result && (result.ok || result.data?.success || result.data?.ok)) {
+    if (primaryUrl !== fallbackUrl && (!result || result.status === 404 || (result.ok && !result.data))) {
+      result = await postJson(fallbackUrl);
+    }
+
+    if (result.ok && result.data && result.data.ok !== false && result.data.success !== false) {
       return {
         success: true,
         data: result.data?.data,
@@ -71,7 +71,7 @@ export async function saveMarketingEnquiry(fields) {
     return {
       success: false,
       message:
-        result?.data?.message ||
+        result.data?.message ||
         'Unable to save your enquiry. Please try again or call +91 9611260360.',
     };
   } catch {

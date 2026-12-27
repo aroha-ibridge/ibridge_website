@@ -52,7 +52,6 @@ npm start              # PORT=4321 by default
 |------|----------|---------|------------------------|
 | `PUBLIC_LEARNER_API_ORIGIN` | Recommended | `https://learner.ibridge360.com` | **Public** (client bundle) |
 | `PUBLIC_ENQUIRY_TO_EMAIL` | Optional | `support@ibridge360.com` | **Public** |
-| `PUBLIC_WEB3FORMS_KEY` | Optional | *(empty)* | **Public** |
 | `GROQ_API_KEY` | Required for chatbot | *(from Groq console)* | **Server-only** — never `PUBLIC_` / `VITE_` |
 | `GROQ_MODEL` | Optional | `qwen/qwen3.8-27b` | **Server-only** |
 

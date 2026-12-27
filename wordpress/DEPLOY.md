@@ -60,7 +60,6 @@ Set for **Production** and **Preview** (and Development if you use `vercel dev`)
 |----------|--------------|--------|
 | `PUBLIC_LEARNER_API_ORIGIN` | Production + Preview | `https://learner.ibridge360.com` |
 | `PUBLIC_ENQUIRY_TO_EMAIL` | Production + Preview | e.g. `support@ibridge360.com` |
-| `PUBLIC_WEB3FORMS_KEY` | Optional | Only if using Web3Forms |
 | `GROQ_API_KEY` | Production + Preview | **Server-only** — chatbot |
 | `GROQ_MODEL` | Optional | e.g. `qwen/qwen3.8-27b` (must be allowed for your Groq key) |
 
@@ -135,7 +134,6 @@ Node.js:          20.x
 Env (Production + Preview):
   PUBLIC_LEARNER_API_ORIGIN=https://learner.ibridge360.com
   PUBLIC_ENQUIRY_TO_EMAIL=support@ibridge360.com
-  PUBLIC_WEB3FORMS_KEY=          # optional
   GROQ_API_KEY=                  # server-only, required for chatbot
   GROQ_MODEL=qwen/qwen3.8-27b  # optional; must be a model your Groq account can access
 ```

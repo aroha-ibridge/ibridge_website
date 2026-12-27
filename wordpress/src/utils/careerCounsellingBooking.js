@@ -2,7 +2,6 @@
  * Public Cal.com booking — no sign-in.
  * Saves guest form data via POST /api/marketing-enquiries (public API),
  * tagged so it appears under Admin → Counselling Requests.
- * Optional Web3Forms email to support@ (never mailto / never new tabs).
  */
 
 import { saveMarketingEnquiry } from './saveMarketingEnquiry';
@@ -10,15 +9,6 @@ import { validateEmail, validatePhone } from './formValidation';
 import { BOOKING_CONFIG } from './careerCounsellingSlots';
 
 export const CAREER_COUNSELLING_SOURCE = 'Career Counselling Booking';
-export const SUPPORT_EMAIL =
-  import.meta.env.PUBLIC_ENQUIRY_TO_EMAIL ||
-  import.meta.env.VITE_ENQUIRY_TO_EMAIL ||
-  'support@ibridge360.com';
-
-const WEB3FORMS_KEY =
-  import.meta.env.PUBLIC_WEB3FORMS_KEY || import.meta.env.VITE_WEB3FORMS_KEY || '';
-const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
-
 /**
  * Compact structured message for admin parsing — avoid repeating name/email/phone
  * (those already have dedicated API fields).
@@ -32,44 +22,6 @@ function buildMessage(fields) {
     `ISO: ${fields.scheduledIso}`,
     `Reason: ${fields.reason}`,
   ].join('\n');
-}
-
-async function notifySupportEmail(fields) {
-  if (!WEB3FORMS_KEY) return { success: false, skipped: true };
-
-  const emailBody = [
-    'New public career counselling booking.',
-    '',
-    `Name: ${fields.name}`,
-    `Email: ${fields.email}`,
-    `Phone: ${fields.phone}`,
-    `Education: ${fields.education}`,
-    `City: ${fields.city}`,
-    `Slot: ${fields.scheduledLabel}`,
-    `Reason: ${fields.reason}`,
-  ].join('\n');
-
-  try {
-    const response = await fetch(WEB3FORMS_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        access_key: WEB3FORMS_KEY,
-        subject: `Career Counselling — ${fields.name} — ${fields.scheduledLabel}`,
-        from_name: fields.name || 'iBridge360 Booking',
-        to: SUPPORT_EMAIL,
-        replyto: fields.email || '',
-        name: fields.name,
-        phone: fields.phone,
-        email: fields.email,
-        message: emailBody,
-      }),
-    });
-    const data = await response.json().catch(() => null);
-    return { success: Boolean(response.ok && data?.success) };
-  } catch {
-    return { success: false };
-  }
 }
 
 /**
@@ -137,9 +89,6 @@ export async function submitCareerCounsellingBooking(input) {
         'Unable to save your booking. Please try again or email support@ibridge360.com.',
     };
   }
-
-  // Best-effort notify — never opens new tabs
-  await notifySupportEmail(fields);
 
   return {
     success: true,

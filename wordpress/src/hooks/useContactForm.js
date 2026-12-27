@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-import { sendEnquiryEmail } from '../utils/sendEnquiryEmail';
+import { saveMarketingEnquiry } from '../utils/saveMarketingEnquiry';
 import { validateEmail, validatePhone } from '../utils/formValidation';
 
 function showFormMessage(form, text, type) {
@@ -31,7 +31,7 @@ function extractFields(form) {
       form.querySelector('[name="form_fields[field_7cdd53b]"]')?.value?.trim() ||
       '',
     email: form.querySelector('[name="form_fields[email]"]')?.value?.trim() || '',
-    courseName:
+    message:
       form.querySelector('[name="form_fields[message]"]')?.value?.trim() ||
       form.querySelector('[name="form_fields[Message]"]')?.value?.trim() ||
       '',
@@ -67,7 +67,7 @@ async function handleFormSubmit(event) {
   if (submitButton) submitButton.disabled = true;
 
   try {
-    const result = await sendEnquiryEmail({
+    const result = await saveMarketingEnquiry({
       ...fields,
       source: 'Contact Us page',
     });
@@ -75,9 +75,7 @@ async function handleFormSubmit(event) {
     if (result.success) {
       showFormMessage(
         form,
-        result.viaMailto
-          ? 'Your email app is opening — please tap Send to complete your message.'
-          : 'Thanks! Your message has been sent. Our team will get back to you shortly.',
+        'Thanks! Your message has been sent. Our team will get back to you shortly.',
         'success',
       );
       form.reset();
