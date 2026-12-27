@@ -143,3 +143,12 @@ Env (Production + Preview):
 For the Nginx deployment at the domain root, use `deploy/nginx-static-cache.conf` in the server block that serves Astro's `dist/` directory. If the server already defines either location, merge the directives into the existing block and keep the site's existing routing. The homepage cache lasts five minutes and content-hashed `/_astro/` assets last one year. The API locations keep their existing cache behavior.
 
 Run `nginx -t` before reloading Nginx. After deploying, check the `Cache-Control` header on the homepage and a hashed JavaScript URL, then measure time to first byte from the same location across several requests.
+
+## Private résumé uploads and chatbot API
+
+- Run the résumé upload API on clean EC2 infrastructure with an instance profile and IMDSv2 required. If the site is hosted separately, route /api/upload-resume to that EC2 API. The upload handler requires EC2 credentials.
+- Set AWS_S3_RESUME_BUCKET to a dedicated private bucket, with AWS_REGION and optionally AWS_S3_RESUME_FOLDER (defaults to resumes). Enable all S3 Block Public Access settings and Bucket owner enforced Object Ownership. Grant the instance role s3:PutObject only on the résumé prefix.
+- Reviewers use their organization’s AWS role to open the AWS Console link from the application or notification. Grant read access to the résumé prefix and the bucket permissions needed to use the console. Verify that reviewers can download and anonymous requests are denied.
+- Restrict access to existing résumés in the old bucket. Audit public ACLs and bucket policies, migrate objects to private storage as needed, and update old links. Rotate exposed static AWS keys and remove them from the API environment.
+- Chat limits are 10 requests per minute per client and 120 per minute per API process. Enforce rate limits at the production proxy or gateway as well, especially across multiple hosts or processes. Enable MARKETING_TRUST_LOCAL_PROXY only when a loopback reverse proxy overwrites X-Real-IP with the verified client IP. Keep the API listener inaccessible directly from the internet.
+- Verify uploads, authorized and anonymous downloads, and all three chatbot topics in staging before deploying publicly.

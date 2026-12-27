@@ -7,9 +7,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadEnv } from 'vite';
-import { handleMarketingChatbot, readJsonBody } from '../src/server/marketingChatbotHandler.js';
+import { CHATBOT_MAX_BODY_BYTES, handleMarketingChatbot, readJsonBody } from '../src/server/marketingChatbotHandler.js';
 import { handleCareersSheet } from '../src/server/careersSheetHandler.js';
-import { handleResumeUpload } from '../src/server/resumeUploadHandler.js';
+import { handleResumeUpload, RESUME_MAX_BODY_BYTES } from '../src/server/resumeUploadHandler.js';
 import { handleMarketingEnquiry } from '../src/server/marketingEnquiryHandler.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -107,7 +107,7 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 405, { error: 'Method not allowed' });
     }
     try {
-      const body = await readJsonBody(req);
+      const body = await readJsonBody(req, RESUME_MAX_BODY_BYTES);
       const result = await handleResumeUpload(body);
       return sendJson(res, result.status, result.json);
     } catch (err) {
@@ -149,8 +149,9 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 405, { error: 'Method not allowed' });
     }
     try {
-      const body = await readJsonBody(req);
-      const result = await handleMarketingChatbot(body);
+      const body = await readJsonBody(req, CHATBOT_MAX_BODY_BYTES);
+      const result = await handleMarketingChatbot(body, req);
+      if (result.retryAfter) res.setHeader('Retry-After', result.retryAfter);
       return sendJson(res, result.status, result.json);
     } catch (err) {
       return sendJson(res, err.status || 500, { error: err.message || 'Chatbot request failed' });

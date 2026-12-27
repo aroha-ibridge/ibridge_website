@@ -52,7 +52,7 @@ const NOTICE_OPTIONS = [
 const RESUME_MAX_BYTES = 10 * 1024 * 1024;
 const RESUME_EXTENSIONS = ['pdf', 'doc', 'docx'];
 
-async function uploadResume(file, applicantName, roleTitle) {
+async function uploadResume(file) {
   const fileData = await new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result);
@@ -66,8 +66,6 @@ async function uploadResume(file, applicantName, roleTitle) {
     body: JSON.stringify({
       fileName: file.name,
       fileData,
-      applicantName,
-      roleTitle,
     }),
   });
 
@@ -283,7 +281,7 @@ export function InterestForm({
     setSubmitting(true);
     let resumeUrl = '';
     try {
-      resumeUrl = await uploadResume(resumeFile, name, roleTitle);
+      resumeUrl = await uploadResume(resumeFile);
     } catch {
       setErrors((prev) => ({ ...prev, resume: 'Could not upload the resume. Please try again.' }));
       setSubmitting(false);

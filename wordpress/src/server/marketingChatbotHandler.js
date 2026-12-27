@@ -1,35 +1,94 @@
-/**
- * Shared Groq chat handler — used by Vercel api/, Astro dev middleware, and local preview.
- */
+import { isIP } from 'node:net';
+import {
+  ASSESSMENT_SYSTEM_PROMPT,
+  HACKATHON_SYSTEM_PROMPT,
+  LMS_SYSTEM_PROMPT,
+} from './marketingChatbotPrompts.js';
 
-/** Fallback when GROQ_MODEL is unset or unavailable for this API key. */
+const TOPIC_PROMPTS = new Map([
+  ['lms', LMS_SYSTEM_PROMPT],
+  ['assessment', ASSESSMENT_SYSTEM_PROMPT],
+  ['hackathon', HACKATHON_SYSTEM_PROMPT],
+]);
+
 const DEFAULT_GROQ_MODEL = 'qwen/qwen3.8-27b';
+const MAX_QUESTION_LENGTH = 2000;
+const MAX_HISTORY_MESSAGES = 10;
+const MAX_HISTORY_MESSAGE_LENGTH = 2000;
+export const CHATBOT_MAX_BODY_BYTES = 128 * 1024;
 
-export async function handleMarketingChatbot(body = {}) {
+const RATE_WINDOW_MS = 60_000;
+let windowEnd = 0;
+let totalRequests = 0;
+const requestsByIp = new Map();
+
+function clientIp(req) {
+  const peer = req?.socket?.remoteAddress;
+  const forwarded = req?.headers?.['x-real-ip'];
+  if (
+    process.env.MARKETING_TRUST_LOCAL_PROXY === 'true' &&
+    ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(peer) &&
+    typeof forwarded === 'string' && isIP(forwarded)
+  ) {
+    return forwarded;
+  }
+  return peer || 'unknown';
+}
+
+function rateLimit(req) {
+  const now = Date.now();
+  if (now >= windowEnd) {
+    windowEnd = now + RATE_WINDOW_MS;
+    totalRequests = 0;
+    requestsByIp.clear();
+  }
+
+  const ip = clientIp(req);
+  const count = requestsByIp.get(ip) || 0;
+  if (count >= 10 || totalRequests >= 120) {
+    return {
+      status: 429,
+      retryAfter: Math.ceil((windowEnd - now) / 1000),
+      json: { error: 'Too many chat requests. Please try again shortly.' },
+    };
+  }
+
+  requestsByIp.set(ip, count + 1);
+  totalRequests += 1;
+}
+
+export async function handleMarketingChatbot(body = {}, req) {
+  const limited = rateLimit(req);
+  if (limited) return limited;
+
+  const question = typeof body?.question === 'string' ? body.question.trim() : '';
+  const prompt = TOPIC_PROMPTS.get(body?.topicId ?? 'lms');
+  if (!prompt || !question || question.length > MAX_QUESTION_LENGTH) {
+    return {
+      status: 400,
+      json: { error: 'Provide a supported chat topic and a question of 1–2000 characters.' },
+    };
+  }
+
+  const history = Array.isArray(body.history) ? body.history.slice(-MAX_HISTORY_MESSAGES) : [];
+  const messages = [{ role: 'system', content: prompt }];
+  for (const message of history) {
+    if (
+      (message?.role === 'assistant' || message?.role === 'user') &&
+      typeof message.content === 'string'
+    ) {
+      messages.push({ role: message.role, content: message.content.slice(0, MAX_HISTORY_MESSAGE_LENGTH) });
+    }
+  }
+  messages.push({ role: 'user', content: question });
+
   const apiKey = process.env.GROQ_API_KEY || process.env.GROQ_API_KEY_SECRET;
   if (!apiKey) {
-    console.error('[marketing-chatbot] GROQ_API_KEY is missing on the server');
-    return { status: 500, json: { error: 'GROQ_API_KEY is missing on the server' } };
+    console.error('[marketing-chatbot] Groq credentials are missing');
+    return { status: 503, json: { error: 'Chat is temporarily unavailable.' } };
   }
 
-  const question = typeof body.question === 'string' ? body.question.trim() : '';
-  const systemPrompt = typeof body.systemPrompt === 'string' ? body.systemPrompt : '';
-  const history = Array.isArray(body.history) ? body.history.slice(-10) : [];
-  const model = process.env.GROQ_MODEL || DEFAULT_GROQ_MODEL;
-
-  if (!question) {
-    return { status: 400, json: { error: 'question is required' } };
-  }
-
-  const messages = [
-    ...(systemPrompt ? [{ role: 'system', content: systemPrompt }] : []),
-    ...history.map((m) => ({
-      role: m.role === 'assistant' || m.role === 'user' ? m.role : 'user',
-      content: String(m.content || ''),
-    })),
-    { role: 'user', content: question },
-  ];
-
+  const signal = AbortSignal.timeout(10_000);
   try {
     const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
@@ -38,55 +97,49 @@ export async function handleMarketingChatbot(body = {}) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model,
+        model: process.env.GROQ_MODEL || DEFAULT_GROQ_MODEL,
         messages,
         temperature: 0.4,
         max_tokens: 2048,
       }),
+      signal,
     });
 
-    const data = await groqRes.json().catch(() => null);
     if (!groqRes.ok) {
-      const detail = data?.error?.message || data?.error || `Groq HTTP ${groqRes.status}`;
-      console.error('[marketing-chatbot] Groq error', {
-        model,
-        groqStatus: groqRes.status,
-        detail: String(detail),
-      });
-      // Do not forward Groq's 404 (model_not_found) as our route 404 — confuses Vercel logs.
-      const status = groqRes.status === 404 || groqRes.status === 400 ? 502 : groqRes.status;
-      return {
-        status,
-        json: {
-          error: String(detail),
-          model,
-          code: data?.error?.code || undefined,
-        },
-      };
+      await groqRes.body?.cancel();
+      console.error('[marketing-chatbot] Groq returned HTTP', groqRes.status);
+      return { status: 502, json: { error: 'Chat is temporarily unavailable.' } };
     }
 
+    const data = await groqRes.json();
     const reply = data?.choices?.[0]?.message?.content?.trim() || '';
-    if (!reply) {
-      console.error('[marketing-chatbot] Empty reply from Groq', { model });
-      return { status: 502, json: { error: 'Empty reply from assistant', model } };
-    }
+    if (!reply) return { status: 502, json: { error: 'Empty reply from assistant.' } };
 
     return { status: 200, json: { reply } };
-  } catch (err) {
-    console.error('[marketing-chatbot] Request failed', err?.message || err);
-    return { status: 500, json: { error: err?.message || 'Chatbot request failed' } };
+  } catch {
+    if (signal.aborted) {
+      return { status: 504, json: { error: 'Chat request timed out. Please try again.' } };
+    }
+    console.error('[marketing-chatbot] Groq request failed');
+    return { status: 502, json: { error: 'Chat is temporarily unavailable.' } };
   }
 }
 
-export async function readJsonBody(req) {
+export async function readJsonBody(req, maxBytes = Infinity) {
+  const tooLarge = () => Object.assign(new Error('Request body is too large'), { status: 413 });
+  if (Number(req.headers?.['content-length']) > maxBytes) throw tooLarge();
+
   const chunks = [];
-  for await (const chunk of req) chunks.push(chunk);
+  let bytes = 0;
+  for await (const chunk of req.iterator({ destroyOnReturn: false })) {
+    bytes += chunk.length;
+    if (bytes > maxBytes) throw tooLarge();
+    chunks.push(chunk);
+  }
   const raw = Buffer.concat(chunks).toString('utf8') || '{}';
   try {
     return JSON.parse(raw);
   } catch {
-    const err = new Error('Invalid JSON body');
-    err.status = 400;
-    throw err;
+    throw Object.assign(new Error('Invalid JSON body'), { status: 400 });
   }
 }

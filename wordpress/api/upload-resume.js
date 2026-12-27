@@ -2,7 +2,7 @@
  * Vercel serverless function for resume uploads to AWS S3.
  * AWS credentials stay server-side.
  */
-import { handleResumeUpload } from '../src/server/resumeUploadHandler.js';
+import { handleResumeUpload, RESUME_MAX_BODY_BYTES } from '../src/server/resumeUploadHandler.js';
 
 export default async function handler(req, res) {
   if (req.method === 'OPTIONS') {
@@ -17,6 +17,11 @@ export default async function handler(req, res) {
   }
 
   let body = req.body;
+  const rawSize = Buffer.byteLength(typeof body === 'string' ? body : JSON.stringify(body ?? {}));
+  if (rawSize > RESUME_MAX_BODY_BYTES || Number(req.headers?.['content-length']) > RESUME_MAX_BODY_BYTES) {
+    return res.status(413).json({ error: 'Request body is too large' });
+  }
+
   if (typeof body === 'string') {
     try {
       body = JSON.parse(body);

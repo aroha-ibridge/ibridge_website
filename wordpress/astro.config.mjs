@@ -7,11 +7,12 @@ import { SEO_REDIRECTS } from './src/content/seo/seoRedirects.js';
 import { getIndexableSeoPages, SITE_ORIGIN } from './src/content/seo/pageSeoData.js';
 import { SITE_BASE } from './src/utils/siteBase.js';
 import {
+  CHATBOT_MAX_BODY_BYTES,
   handleMarketingChatbot,
   readJsonBody,
 } from './src/server/marketingChatbotHandler.js';
 import { handleCareersSheet } from './src/server/careersSheetHandler.js';
-import { handleResumeUpload } from './src/server/resumeUploadHandler.js';
+import { handleResumeUpload, RESUME_MAX_BODY_BYTES } from './src/server/resumeUploadHandler.js';
 import { handleMarketingEnquiry } from './src/server/marketingEnquiryHandler.js';
 
 const shimRouter = fileURLToPath(new URL('./src/shims/react-router-dom.jsx', import.meta.url));
@@ -104,7 +105,7 @@ function resumeUploadDevPlugin() {
         }
 
         try {
-          const body = await readJsonBody(req);
+          const body = await readJsonBody(req, RESUME_MAX_BODY_BYTES);
           const result = await handleResumeUpload(body);
           res.statusCode = result.status;
           res.setHeader('Content-Type', 'application/json');
@@ -135,8 +136,9 @@ function marketingChatbotDevPlugin() {
         }
 
         try {
-          const body = await readJsonBody(req);
-          const result = await handleMarketingChatbot(body);
+          const body = await readJsonBody(req, CHATBOT_MAX_BODY_BYTES);
+          const result = await handleMarketingChatbot(body, req);
+          if (result.retryAfter) res.setHeader('Retry-After', result.retryAfter);
           res.statusCode = result.status;
           res.setHeader('Content-Type', 'application/json');
           res.end(JSON.stringify(result.json));

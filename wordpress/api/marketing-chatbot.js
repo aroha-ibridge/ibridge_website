@@ -1,7 +1,7 @@
 /**
  * Vercel serverless function — Groq key stays server-side (GROQ_API_KEY).
  */
-import { handleMarketingChatbot } from '../src/server/marketingChatbotHandler.js';
+import { handleMarketingChatbot, CHATBOT_MAX_BODY_BYTES } from '../src/server/marketingChatbotHandler.js';
 
 export default async function handler(req, res) {
   if (req.method === 'OPTIONS') {
@@ -16,6 +16,11 @@ export default async function handler(req, res) {
   }
 
   let body = req.body;
+  const rawSize = Buffer.byteLength(typeof body === 'string' ? body : JSON.stringify(body ?? {}));
+  if (rawSize > CHATBOT_MAX_BODY_BYTES || Number(req.headers?.['content-length']) > CHATBOT_MAX_BODY_BYTES) {
+    return res.status(413).json({ error: 'Request body is too large' });
+  }
+
   if (typeof body === 'string') {
     try {
       body = JSON.parse(body);
@@ -24,6 +29,7 @@ export default async function handler(req, res) {
     }
   }
 
-  const result = await handleMarketingChatbot(body || {});
+  const result = await handleMarketingChatbot(body, req);
+  if (result.retryAfter) res.setHeader('Retry-After', result.retryAfter);
   return res.status(result.status).json(result.json);
 }

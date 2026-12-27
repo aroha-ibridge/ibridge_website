@@ -610,6 +610,7 @@ function MarketingChatbot({
           <textarea
             ref={inputRef}
             rows={1}
+            maxLength={2000}
             value={input}
             placeholder={`Message ${ADVISOR.name}…`}
             onChange={(e) => setInput(e.target.value)}

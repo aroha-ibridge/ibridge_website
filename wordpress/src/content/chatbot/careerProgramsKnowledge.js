@@ -2,7 +2,7 @@
  * Career programs catalog for chatbots — sourced from the live programs cards
  * so San always matches /programs.
  */
-import homeProgramCards from '../../components/sections/home/homeProgramCardsData';
+import homeProgramCards from '../../components/sections/home/homeProgramCardsData.js';
 
 /** Compact list: Title — duration — summary — path */
 export function buildCareerProgramsKnowledge() {

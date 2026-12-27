@@ -150,10 +150,10 @@ export async function sendCareerLeadNotificationEmail(application = {}) {
           ? `<div style="text-align: center; margin: 28px 0; padding: 20px; background: #fafafa; border: 1.5px dashed #18479F; border-radius: 10px;">
               <p style="margin: 0 0 12px; font-size: 14px; color: #334155; font-weight: 600;">Candidate Resume (Stored in AWS S3):</p>
               <a href="${escapeHtml(resumeLink)}" target="_blank" rel="noopener noreferrer" style="background-color: #18479F; color: #ffffff; padding: 12px 30px; font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 8px; display: inline-block; box-shadow: 0 4px 12px rgba(24, 71, 159, 0.25);">
-                📄 View / Download Candidate Resume
+                📄 Open Resume in the AWS Console
               </a>
               <div style="margin-top: 10px; font-size: 11px; color: #64748b; word-break: break-all;">
-                S3 Link: <a href="${escapeHtml(resumeLink)}" style="color: #18479F;">${escapeHtml(resumeLink)}</a>
+                AWS Console Link: <a href="${escapeHtml(resumeLink)}" style="color: #18479F;">${escapeHtml(resumeLink)}</a>
               </div>
             </div>`
           : ''
