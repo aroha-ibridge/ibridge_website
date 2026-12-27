@@ -4,7 +4,10 @@ export async function sendCareerLeadNotificationEmail(application = {}) {
   const host = process.env.Email_Host || 'smtp.dreamhost.com';
   const port = parseInt(process.env.Email_Port, 10) || 587;
   const user = process.env.Email_ID || process.env.SMTP_FROM || 'system@ibridge360.com';
-  const pass = process.env.Email_Pwd || 'Aroha@2025';
+  const pass = process.env.Email_Pwd;
+  if (!pass?.trim()) {
+    return { ok: false, error: 'SMTP password is not configured' };
+  }
   const toEmail = process.env.LEAD_NOTIFICATION_EMAIL || process.env.PUBLIC_ENQUIRY_TO_EMAIL || 'support@ibridge360.com';
   const fromEmail = process.env.SMTP_FROM || user;
   const bccEmail = process.env.Email_Bcc || undefined;
@@ -174,7 +177,10 @@ export async function sendEnquiryLeadNotificationEmail(enquiry = {}) {
   const host = process.env.Email_Host || 'smtp.dreamhost.com';
   const port = parseInt(process.env.Email_Port, 10) || 587;
   const user = process.env.Email_ID || process.env.SMTP_FROM || 'system@ibridge360.com';
-  const pass = process.env.Email_Pwd || 'Aroha@2025';
+  const pass = process.env.Email_Pwd;
+  if (!pass?.trim()) {
+    return { ok: false, error: 'SMTP password is not configured' };
+  }
   const toEmail = process.env.LEAD_NOTIFICATION_EMAIL || process.env.PUBLIC_ENQUIRY_TO_EMAIL || 'support@ibridge360.com';
   const fromEmail = process.env.SMTP_FROM || user;
   const bccEmail = process.env.Email_Bcc || undefined;
